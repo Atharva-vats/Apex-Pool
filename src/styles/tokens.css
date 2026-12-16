@@ -1,0 +1,78 @@
+/* ==========================================================================
+   APEX POOL — Luxury Automotive Design System Tokens
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Restrained Editorial Light */
+  --color-bg: #F7F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #EFECE7;
+
+  /* Typography Colors */
+  --color-text-primary: #111111;
+  --color-text-secondary: #5C5A55;
+  --color-text-muted: #8E8B84;
+
+  /* Borders (1px solid, never heavier) */
+  --color-border: #E4E0D9;
+
+  /* Single Brand Accent — Deep Forest Green */
+  --color-accent: #0F3D2E;
+  --color-accent-hover: #0B2E22;
+  --color-accent-tint: rgba(15, 61, 46, 0.06);
+  --color-accent-foreground: #FFFFFF;
+
+  /* Semantic Savings / Success Highlight */
+  --color-success: #1F7A4D;
+  --color-success-tint: rgba(31, 122, 77, 0.08);
+
+  /* Dark Contrast Section Variant (1–2 full-width contrast sections only) */
+  --color-dark-bg: #0E0E0E;
+  --color-dark-surface: #171716;
+  --color-dark-surface-subtle: #1F1F1D;
+  --color-dark-text: #F5F3EF;
+  --color-dark-text-secondary: #B8B4AC;
+  --color-dark-text-muted: #827E77;
+  --color-dark-border: #282725;
+
+  /* Typography Families */
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Type Scale */
+  --text-hero-desktop: clamp(3.5rem, 5.5vw, 5.5rem); /* 56px – 88px */
+  --text-section-desktop: clamp(2.25rem, 3vw, 2.75rem); /* 36px – 44px */
+  --text-body: 1rem; /* 16px (15-17px range) */
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+
+  /* Spacing & Layout (8px grid) */
+  --space-unit: 8px;
+  --section-py-mobile: 72px;
+  --section-py-desktop: 120px;
+  --container-max: 1200px;
+
+  /* Radii */
+  --radius-card: 16px;
+  --radius-input: 12px;
+  --radius-button: 999px;
+
+  /* Elevation — One Soft Shadow Only */
+  --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.06);
+
+  /* Controls */
+  --button-height: 48px;
+}
+
+.section-dark {
+  --color-bg: var(--color-dark-bg);
+  --color-surface: var(--color-dark-surface);
+  --color-surface-subtle: var(--color-dark-surface-subtle);
+  --color-text-primary: var(--color-dark-text);
+  --color-text-secondary: var(--color-dark-text-secondary);
+  --color-text-muted: var(--color-dark-text-muted);
+  --color-border: var(--color-dark-border);
+  background-color: var(--color-dark-bg);
+  color: var(--color-dark-text);
+}
+
