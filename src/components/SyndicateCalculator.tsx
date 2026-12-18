@@ -32,12 +32,12 @@ export const SyndicateCalculator: React.FC<{
       <div className="container-editorial">
         {/* Section Header */}
         <div className="max-w-2xl mb-12 space-y-3">
-          <p className="eyebrow">Savings Simulator</p>
+          <p className="eyebrow">Savings calculator</p>
           <h2 className="font-serif text-[36px] md:text-[44px] leading-[1.12] tracking-display text-ink-primary">
-            Calculate your syndicate margin cut
+            See how much your group can save
           </h2>
           <p className="text-[16px] leading-[1.6] text-ink-secondary">
-            Adjust cohort size to model how authorized OEM dealerships deepen fleet rebates as buyer volume scales.
+            Move the slider to see how authorized dealerships increase their discount as more buyers join your group.
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export const SyndicateCalculator: React.FC<{
             {/* Model Selection */}
             <div className="space-y-3">
               <label className="block text-[15px] font-medium text-ink-primary">
-                1. Select vehicle model
+                1. Choose a car
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 {CAR_POOLS.slice(0, 4).map((car) => {
@@ -84,7 +84,7 @@ export const SyndicateCalculator: React.FC<{
                   htmlFor="cohort-slider"
                   className="text-[15px] font-medium text-ink-primary"
                 >
-                  2. Aggregate cohort size
+                  2. Number of buyers in the group
                 </label>
                 <span className="text-[18px] font-semibold text-accent tabular-nums">
                   {cohortSize} buyers
@@ -103,16 +103,16 @@ export const SyndicateCalculator: React.FC<{
               />
 
               <div className="flex justify-between text-[13px] text-ink-muted tabular-nums">
-                <span>5 buyers (Tier 1)</span>
-                <span>15 buyers (Tier 2)</span>
-                <span>25+ buyers (Tier 3)</span>
+                <span>5 buyers (Level 1)</span>
+                <span>15 buyers (Level 2)</span>
+                <span>25+ buyers (Level 3)</span>
               </div>
             </div>
 
-            {/* Included Institutional Perks */}
+            {/* Included Perks */}
             <div className="space-y-3">
               <div className="text-[15px] font-medium text-ink-primary tabular-nums">
-                Included institutional terms at {cohortSize} buyers
+                Included benefits with {cohortSize} buyers
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[15px] text-ink-secondary">
                 <div className="flex items-center gap-2.5">
@@ -121,15 +121,15 @@ export const SyndicateCalculator: React.FC<{
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-savings shrink-0" />
-                  <span>Group insurance fleet subvention</span>
+                  <span>Lower group insurance rate</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-savings shrink-0" />
-                  <span>Priority factory allocation dispatch</span>
+                  <span>Priority delivery from stock</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Check className="w-4 h-4 text-savings shrink-0" />
-                  <span>Independent pre-delivery inspection</span>
+                  <span>Pre-delivery inspection included</span>
                 </div>
               </div>
             </div>
@@ -138,7 +138,7 @@ export const SyndicateCalculator: React.FC<{
           {/* Right Summary */}
           <div className="lg:col-span-5 p-6 sm:p-8 rounded-card bg-canvas border border-line space-y-6">
             <div>
-              <div className="text-[13px] text-ink-muted">Estimated advantage</div>
+              <div className="text-[13px] text-ink-muted">Estimated total saving</div>
               <h3 className="font-serif text-[28px] leading-[1.15] text-ink-primary mt-1">
                 {currentCar.make} {currentCar.model}
               </h3>
@@ -148,24 +148,24 @@ export const SyndicateCalculator: React.FC<{
             </div>
 
             <div className="p-5 rounded-input bg-surface border border-line space-y-1">
-              <div className="text-[13px] text-ink-muted">Total cash advantage</div>
+              <div className="text-[13px] text-ink-muted">Total money saved</div>
               <div className="text-[36px] leading-[1.1] font-semibold text-accent tabular-nums">
                 {formatINR(totalFleetSavings)}
               </div>
               <div className="text-[13px] text-savings">
-                Direct reduction on final showroom quote
+                Saved directly on your showroom quote
               </div>
             </div>
 
             <div className="space-y-3 text-[15px] border-t border-b border-line py-4 tabular-nums">
               <div className="flex justify-between">
-                <span className="text-ink-secondary">Ex-showroom rebate</span>
+                <span className="text-ink-secondary">Group cash discount</span>
                 <span className="text-ink-primary font-medium">
                   -{formatINR(calculatedExShowroomDiscount)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-ink-secondary">Group insurance cut</span>
+                <span className="text-ink-secondary">Insurance saving</span>
                 <span className="text-ink-primary font-medium">
                   -{formatINR(insuranceSavings)}
                 </span>
@@ -183,7 +183,7 @@ export const SyndicateCalculator: React.FC<{
               onClick={() => onSelectCarToJoin(currentCar.id)}
               className="btn-primary w-full"
             >
-              <span>Lock this discount</span>
+              <span>Join this group</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

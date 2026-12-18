@@ -76,12 +76,12 @@ export default function DealerTerminalPage() {
       <section className="section-dark pt-32 pb-[72px] md:pt-40 md:pb-[96px] border-b border-line">
         <div className="container-editorial">
           <div className="max-w-2xl space-y-3 mb-12">
-            <p className="eyebrow">B2B Institutional Tender Desk</p>
+            <p className="eyebrow">For partner dealerships</p>
             <h1 className="font-serif text-[40px] sm:text-[52px] md:text-[64px] leading-[1.05] tracking-display text-ink-primary">
-              Dealer bidding terminal
+              Dealer offers desk
             </h1>
             <p className="text-[16px] leading-[1.6] text-ink-secondary">
-              Submit sealed fleet bids on verified, token-holding buyer cohorts across India with direct dealership-to-consumer billing.
+              Send group offers to verified buyers ready to book in your city, with direct showroom-to-customer billing.
             </p>
           </div>
 
@@ -89,7 +89,7 @@ export default function DealerTerminalPage() {
             <div className="p-6 rounded-card bg-surface border border-line">
               <div className="text-[13px] text-ink-muted">Active buyer groups</div>
               <div className="text-[28px] sm:text-[32px] font-semibold text-ink-primary tabular-nums mt-2">
-                {telemetry.activeCohorts} cohorts
+                {telemetry.activeCohorts} groups
               </div>
               <div className="text-[14px] text-ink-secondary mt-1">
                 Delhi NCR, Mumbai, Bengaluru
@@ -97,32 +97,32 @@ export default function DealerTerminalPage() {
             </div>
 
             <div className="p-6 rounded-card bg-surface border border-line">
-              <div className="text-[13px] text-ink-muted">Ready to invoice</div>
+              <div className="text-[13px] text-ink-muted">Ready to book</div>
               <div className="text-[28px] sm:text-[32px] font-semibold text-savings tabular-nums mt-2">
-                {telemetry.totalVehicles} vehicles
+                {telemetry.totalVehicles} cars
               </div>
               <div className="text-[14px] text-ink-secondary mt-1">
-                Token-verified buyers
+                Buyers with booking tokens
               </div>
             </div>
 
             <div className="p-6 rounded-card bg-surface border border-line">
-              <div className="text-[13px] text-ink-muted">Gross pipeline</div>
+              <div className="text-[13px] text-ink-muted">Total group value</div>
               <div className="text-[28px] sm:text-[32px] font-semibold text-ink-primary tabular-nums mt-2">
                 {formatINR(telemetry.totalPipelineValue, true)}
               </div>
               <div className="text-[14px] text-ink-secondary mt-1">
-                Immediate quota volume
+                Monthly sales volume
               </div>
             </div>
 
             <div className="p-6 rounded-card bg-surface border border-line">
-              <div className="text-[13px] text-ink-muted">Average closing</div>
+              <div className="text-[13px] text-ink-muted">Average closing time</div>
               <div className="text-[28px] sm:text-[32px] font-semibold text-ink-primary tabular-nums mt-2">
                 {telemetry.avgClosingDays}
               </div>
               <div className="text-[14px] text-ink-secondary mt-1">
-                Quorum to allocation
+                Group full to handover
               </div>
             </div>
           </div>
@@ -144,7 +144,7 @@ export default function DealerTerminalPage() {
                     : "bg-transparent text-ink-secondary border-line hover:bg-surface-subtle hover:text-ink-primary"
                 }`}
               >
-                All metros
+                All cities
               </button>
               {CITIES.map((c) => (
                 <button
@@ -176,8 +176,8 @@ export default function DealerTerminalPage() {
 
           {/* List Header */}
           <div className="flex items-center justify-between text-[14px] text-ink-secondary">
-            <span>Open buyer cohorts ({filteredPools.length})</span>
-            <span>Direct dealership invoicing standard</span>
+            <span>Open buyer groups ({filteredPools.length})</span>
+            <span>Direct showroom billing</span>
           </div>
 
           {/* Cohorts List */}
@@ -223,7 +223,7 @@ export default function DealerTerminalPage() {
                     <div>
                       <div className="text-[13px] text-ink-muted">Verified buyers</div>
                       <div className="text-[18px] font-semibold text-savings tabular-nums mt-0.5">
-                        {pool.currentBuyers} units
+                        {pool.currentBuyers} buyers
                       </div>
                       <div className="text-[13px] text-ink-secondary">
                         Ready this month
@@ -231,20 +231,20 @@ export default function DealerTerminalPage() {
                     </div>
 
                     <div>
-                      <div className="text-[13px] text-ink-muted">Batch value</div>
+                      <div className="text-[13px] text-ink-muted">Group total</div>
                       <div className="text-[18px] font-semibold text-ink-primary tabular-nums mt-0.5">
                         {formatINR(batchGross, true)}
                       </div>
-                      <div className="text-[13px] text-ink-secondary">Ex-showroom</div>
+                      <div className="text-[13px] text-ink-secondary">Showroom value</div>
                     </div>
 
                     <div className="col-span-2 sm:col-span-1">
-                      <div className="text-[13px] text-ink-muted">Highest bid</div>
+                      <div className="text-[13px] text-ink-muted">Best offer</div>
                       <div className="text-[18px] font-semibold text-accent tabular-nums mt-0.5">
                         -{formatINR(pool.currentDiscount)} / car
                       </div>
                       <div className="text-[13px] text-ink-secondary truncate max-w-[180px]">
-                        {topBid ? topBid.dealerName : "Open tender"}
+                        {topBid ? topBid.dealerName : "Open for offers"}
                       </div>
                     </div>
                   </div>
@@ -256,7 +256,7 @@ export default function DealerTerminalPage() {
                       onClick={() => handleOpenBid(pool)}
                       className="btn-primary w-full sm:w-auto"
                     >
-                      <span>Place Bulk Bid</span>
+                      <span>Send group offer</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
 
@@ -264,7 +264,7 @@ export default function DealerTerminalPage() {
                       href={`/pool/${pool.id}`}
                       className="text-[14px] text-ink-secondary hover:text-ink-primary transition-colors"
                     >
-                      Inspect Deal Room
+                      View buyer group
                     </Link>
                   </div>
                 </article>
@@ -272,32 +272,32 @@ export default function DealerTerminalPage() {
             })}
           </div>
 
-          {/* SLA Commitments */}
+          {/* Partner Commitments */}
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="p-6 rounded-card bg-surface-subtle border border-line space-y-2">
               <div className="text-[15px] font-medium text-ink-primary">
-                Direct OEM billing SLA
+                Direct showroom billing
               </div>
               <p className="text-[14px] leading-[1.6] text-ink-secondary">
-                Every vehicle is invoiced directly under the buyer&apos;s legal name with zero third-party aggregator transfers.
+                Every car is billed directly in the customer&apos;s name by your dealership with zero middlemen.
               </p>
             </div>
 
             <div className="p-6 rounded-card bg-surface-subtle border border-line space-y-2">
               <div className="text-[15px] font-medium text-ink-primary">
-                Escrow-backed quorum
+                Verified buyers only
               </div>
               <p className="text-[14px] leading-[1.6] text-ink-secondary">
-                All buyers commit refundable token deposits held in escrow, ensuring qualified conversion.
+                All buyers in a group confirm their interest with a refundable booking token before delivery.
               </p>
             </div>
 
             <div className="p-6 rounded-card bg-surface-subtle border border-line space-y-2">
               <div className="text-[15px] font-medium text-ink-primary">
-                Express allocation protocol
+                Fast buyer list handover
               </div>
               <p className="text-[14px] leading-[1.6] text-ink-secondary">
-                Winning principals receive the verified buyer roster within 24 hours of tender closure.
+                Selected dealers receive the complete list of confirmed buyers within 24 hours of closing.
               </p>
             </div>
           </div>

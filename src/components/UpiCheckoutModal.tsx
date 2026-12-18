@@ -73,9 +73,9 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-line bg-surface">
           <div>
-            <p className="eyebrow">Escrow Reservation · 100% Refundable</p>
+            <p className="eyebrow">100% refundable booking token</p>
             <h3 className="font-serif text-[26px] leading-[1.15] text-ink-primary mt-1">
-              Lock syndicate allocation
+              Reserve your spot
             </h3>
           </div>
 
@@ -115,7 +115,7 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
                 </div>
 
                 <div className="pt-2 border-t border-line flex items-center justify-between text-[15px] font-semibold text-ink-primary">
-                  <span>Estimated on-road</span>
+                  <span>Estimated group price</span>
                   <span>{formatINR(effectiveOnRoadPrice)}</span>
                 </div>
               </div>
@@ -124,10 +124,10 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
               <div className="p-4 rounded-input bg-surface-subtle border border-line flex items-center justify-between">
                 <div>
                   <div className="text-[14px] font-medium text-ink-primary">
-                    Refundable escrow token
+                    Refundable booking token
                   </div>
                   <div className="text-[13px] text-ink-secondary">
-                    Credited directly toward your dealer invoice
+                    Adjusted against your final showroom bill
                   </div>
                 </div>
                 <div className="text-[24px] font-semibold text-accent tabular-nums">
@@ -182,7 +182,7 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
                         <div className="w-7 h-7 border border-accent p-1 flex items-center justify-center">
                           <div className="w-2.5 h-2.5 bg-accent" />
                         </div>
-                        <span className="text-[11px] text-ink-muted">ICICI Escrow</span>
+                        <span className="text-[11px] text-ink-muted">Protected</span>
                       </div>
                     </div>
 
@@ -240,7 +240,7 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
               <div className="flex items-start gap-2.5 text-[13px] text-ink-secondary">
                 <Lock className="w-4 h-4 text-savings shrink-0 mt-0.5" />
                 <span>
-                  100% refundable escrow. Automatically returned if you withdraw or if dealer terms do not match your cohort quote.
+                  100% refundable at any time if you decide not to buy or if the dealer quote doesn&apos;t match your group price.
                 </span>
               </div>
 
@@ -250,7 +250,7 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
                 onClick={handleSimulatePayment}
                 className="btn-primary w-full"
               >
-                {isProcessing ? "Verifying bank escrow..." : "Authorize ₹999 & lock spot"}
+                {isProcessing ? "Confirming payment..." : "Pay ₹999 & join this group"}
               </button>
             </div>
           ) : (
@@ -260,28 +260,28 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
               </div>
 
               <div className="space-y-2">
-                <p className="eyebrow">Allocation Bound</p>
+                <p className="eyebrow">Spot reserved</p>
                 <h4 className="font-serif text-[28px] text-ink-primary">
-                  Spot locked in {car.model} cohort
+                  You&apos;re in the {car.model} group
                 </h4>
                 <p className="text-[15px] text-ink-secondary max-w-sm mx-auto leading-[1.6]">
-                  Your token is secured in the {selectedCity} syndicate pool. Tender documents are linked to your voucher.
+                  Your ₹999 booking token is confirmed for {selectedCity}. Your dealer offer details are saved to your pass.
                 </p>
               </div>
 
               <div className="p-4 rounded-input bg-surface border border-line text-left space-y-2 text-[14px] tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-ink-muted">Syndicate pass</span>
+                  <span className="text-ink-muted">Booking pass</span>
                   <span className="font-semibold text-accent">{membershipId}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-muted">Effective savings</span>
+                  <span className="text-ink-muted">Total saving</span>
                   <span className="font-semibold text-savings">
                     {formatINR(totalSavings)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-muted">Escrow transaction</span>
+                  <span className="text-ink-muted">UPI reference</span>
                   <span className="text-ink-primary">
                     TXN-UPI-{Math.floor(100000 + Math.random() * 900000)}
                   </span>
@@ -293,7 +293,7 @@ export const UpiCheckoutModal: React.FC<UpiCheckoutModalProps> = ({
                 onClick={handleFinish}
                 className="btn-secondary w-full"
               >
-                Return to Deal Room
+                Back to group page
               </button>
             </div>
           )}

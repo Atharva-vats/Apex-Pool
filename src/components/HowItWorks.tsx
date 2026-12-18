@@ -13,17 +13,17 @@ export const HowItWorks: React.FC = () => {
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3">
-            <p className="eyebrow">Acquisition Protocol</p>
+            <p className="eyebrow">How it works</p>
             <h2 className="font-serif text-[36px] md:text-[44px] leading-[1.12] tracking-display text-ink-primary">
-              How collective buying works
+              Simple, transparent group buying
             </h2>
             <p className="text-[16px] leading-[1.6] text-ink-secondary max-w-xl">
-              Dealers grant steep concessions to institutional fleets because of guaranteed batch volume. We organize individual buyers into structured cohorts to command the same terms.
+              Dealers regularly give big discounts when selling 20 cars at once. We bring individual buyers together so everyone enjoys those same savings.
             </p>
           </div>
 
           <div className="text-[14px] text-ink-secondary hidden md:block">
-            Zero brokerage · Direct authorized billing
+            Zero fees for buyers · Direct showroom billing
           </div>
         </div>
 
@@ -65,37 +65,37 @@ export const HowItWorks: React.FC = () => {
         {/* Comparison Block */}
         <div className="mt-12 card-editorial p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-5 space-y-3">
-            <p className="eyebrow">The math of leverage</p>
+            <p className="eyebrow">Why buy together</p>
             <h3 className="font-serif text-[28px] md:text-[32px] leading-[1.15] text-ink-primary">
-              Solo showroom buyer vs. Apex Syndicate
+              Buying alone vs. Buying with a group
             </h3>
             <p className="text-[15px] leading-[1.6] text-ink-secondary">
-              Retail sales floors are structured to protect margins on single-unit inquiries. When dealer principals bid on a 20-car verified block, fleet economics take over.
+              Negotiating alone at a showroom rarely gets you more than a small discount. When dealers compete for a 20-car group order, you get wholesale savings without the haggling.
             </p>
           </div>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div className="p-6 rounded-input bg-canvas border border-line space-y-3">
               <div className="text-[15px] font-semibold text-ink-primary">
-                Solo showroom buyer
+                Buying alone
               </div>
               <ul className="space-y-2 text-[15px] leading-[1.6] text-ink-secondary tabular-nums">
-                <li>₹10,000 – ₹25,000 max discount after negotiation</li>
-                <li>Standard dealership insurance markups</li>
-                <li>₹15,000 – ₹25,000 handling & logistics charges</li>
-                <li>4 to 8 weeks standard delivery queue</li>
+                <li>₹10,000 – ₹25,000 typical discount after hard negotiation</li>
+                <li>High dealership insurance quotes</li>
+                <li>₹15,000 – ₹25,000 handling &amp; logistics charges</li>
+                <li>4 to 8 weeks standard waiting period</li>
               </ul>
             </div>
 
             <div className="p-6 rounded-input bg-surface-subtle border border-accent space-y-3">
               <div className="text-[15px] font-semibold text-accent">
-                Apex Syndicate member
+                Buying with Apex Pool
               </div>
               <ul className="space-y-2 text-[15px] leading-[1.6] text-ink-primary tabular-nums">
-                <li>₹68,000 – ₹1,35,000+ off via sealed bidding</li>
-                <li>Institutional zero-dep insurance rates</li>
-                <li>100% handling and depot fees waived</li>
-                <li>Priority factory-batch delivery allocation</li>
+                <li>₹68,000 – ₹1,35,000+ off as dealers compete</li>
+                <li>Fair zero-depreciation insurance pricing</li>
+                <li>100% handling and logistics charges waived</li>
+                <li>Priority delivery straight from new batches</li>
               </ul>
             </div>
           </div>

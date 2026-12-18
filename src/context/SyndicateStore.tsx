@@ -64,7 +64,7 @@ export function SyndicateProvider({ children }: { children: React.ReactNode }) {
           ...pool,
           dealerBids: updatedBids,
           currentDiscount: improvedDiscount,
-          poolLeaderNotes: `New verified tender submitted by ${newBid.dealerName} for ₹${newBid.bidDiscount.toLocaleString("en-IN")} off!`,
+          poolLeaderNotes: `New verified offer from ${newBid.dealerName} for ₹${newBid.bidDiscount.toLocaleString("en-IN")} off!`,
         };
       })
     );

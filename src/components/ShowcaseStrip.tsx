@@ -51,12 +51,12 @@ export const ShowcaseStrip: React.FC<ShowcaseStripProps> = ({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="space-y-3">
-            <p className="eyebrow">Active Cohorts</p>
+            <p className="eyebrow">Active groups</p>
             <h2 className="font-serif text-[36px] md:text-[44px] leading-[1.12] tracking-display text-ink-primary">
-              Live syndicate drops
+              Cars open for group buying
             </h2>
             <p className="text-[16px] leading-[1.6] text-ink-secondary max-w-xl">
-              Join verified city cohorts currently in reverse bidding with authorized dealership principals.
+              Join buyers in your city who are ready to book. Authorized dealerships compete to offer your group the lowest price.
             </p>
           </div>
 
@@ -122,13 +122,13 @@ export const ShowcaseStrip: React.FC<ShowcaseStripProps> = ({
             <ShieldCheck className="w-5 h-5 text-accent shrink-0 mt-0.5 sm:mt-0" />
             <p className="text-[15px] text-ink-secondary leading-[1.6]">
               <span className="font-medium text-ink-primary">
-                100% escrow refund guarantee.
+                100% refundable booking token.
               </span>{" "}
-              Your token remains protected until the dealership invoice matches or exceeds your locked syndicate discount.
+              Your token stays safe until you receive an official showroom invoice that matches the promised group discount.
             </p>
           </div>
           <div className="text-[14px] text-ink-muted shrink-0">
-            Direct OEM billing · Full factory warranty
+            Direct showroom billing · Full brand warranty
           </div>
         </div>
       </div>

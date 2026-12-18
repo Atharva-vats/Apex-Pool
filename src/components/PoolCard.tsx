@@ -57,7 +57,7 @@ export const PoolCard: React.FC<PoolCardProps> = ({ pool, onInspect }) => {
           <div className="p-4 rounded-input bg-canvas border border-line space-y-3">
             <div className="flex items-baseline justify-between gap-2">
               <span className="text-[14px] text-ink-secondary">
-                Savings unlocked
+                Current saving
               </span>
               <span className="text-[18px] font-semibold text-accent tabular-nums">
                 {formatINR(pool.currentDiscount)} off
@@ -73,9 +73,9 @@ export const PoolCard: React.FC<PoolCardProps> = ({ pool, onInspect }) => {
               </div>
               <div className="flex items-center justify-between text-[13px] text-ink-muted tabular-nums">
                 <span>
-                  {pool.currentBuyers} / {pool.targetBuyers} buyers locked
+                  {pool.currentBuyers} / {pool.targetBuyers} buyers joined
                 </span>
-                <span>Next tier {formatINR(pool.targetDiscount)}</span>
+                <span>Next goal {formatINR(pool.targetDiscount)}</span>
               </div>
             </div>
           </div>
@@ -83,13 +83,13 @@ export const PoolCard: React.FC<PoolCardProps> = ({ pool, onInspect }) => {
           {/* Price Comparison */}
           <div className="flex items-baseline justify-between pt-1">
             <div>
-              <div className="text-[13px] text-ink-muted">Ex-showroom</div>
+              <div className="text-[13px] text-ink-muted">Showroom price</div>
               <div className="text-[15px] text-ink-secondary line-through tabular-nums">
                 {formatINR(pool.basePrice)}
               </div>
             </div>
             <div className="text-right">
-              <div className="text-[13px] text-ink-muted">Syndicate price</div>
+              <div className="text-[13px] text-ink-muted">Group price</div>
               <div className="text-[20px] font-semibold text-ink-primary tabular-nums">
                 {formatINR(effectivePrice)}
               </div>
@@ -105,11 +105,11 @@ export const PoolCard: React.FC<PoolCardProps> = ({ pool, onInspect }) => {
           onClick={() => onInspect(pool)}
           className="btn-secondary flex-1"
         >
-          Dossier
+          Details
         </button>
 
         <Link href={`/pool/${pool.id}`} className="btn-primary flex-1">
-          <span>Deal Room</span>
+          <span>Join this group</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>

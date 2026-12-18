@@ -31,7 +31,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-line bg-surface">
           <div>
-            <p className="eyebrow">Syndicate Dossier</p>
+            <p className="eyebrow">Group details</p>
             <h2 className="font-serif text-[32px] leading-[1.1] text-ink-primary mt-1">
               {pool.make} {pool.model}
             </h2>
@@ -72,19 +72,19 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
 
               <div className="pt-3 border-t border-line space-y-1.5 text-[14px] tabular-nums">
                 <div className="flex justify-between">
-                  <span className="text-ink-secondary">Ex-showroom</span>
+                  <span className="text-ink-secondary">Showroom price</span>
                   <span className="text-ink-muted line-through">
                     {formatINR(pool.basePrice)}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-secondary">Current cut</span>
+                  <span className="text-ink-secondary">Current saving</span>
                   <span className="text-accent font-semibold">
                     -{formatINR(pool.currentDiscount)}
                   </span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-line text-[16px] font-semibold text-ink-primary">
-                  <span>Syndicate price</span>
+                  <span>Group price</span>
                   <span>{formatINR(effectivePrice)}</span>
                 </div>
               </div>
@@ -109,7 +109,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
                   : "border-transparent text-ink-muted hover:text-ink-primary"
               }`}
             >
-              Discount tiers ({pool.tiers.length})
+              Group savings ({pool.tiers.length})
             </button>
             <button
               type="button"
@@ -120,7 +120,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
                   : "border-transparent text-ink-muted hover:text-ink-primary"
               }`}
             >
-              Dealer tenders ({pool.dealerBids.length})
+              Dealer offers ({pool.dealerBids.length})
             </button>
             <button
               type="button"
@@ -131,7 +131,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
                   : "border-transparent text-ink-muted hover:text-ink-primary"
               }`}
             >
-              Technical specifications
+              Key specifications
             </button>
           </div>
 
@@ -190,7 +190,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
                       {bid.dealerName}
                     </div>
                     <div className="text-[13px] text-ink-secondary">
-                      {bid.authorizedBrand} · {bid.city} · Lead time: {bid.deliveryLeadWeeks}
+                      {bid.authorizedBrand} · {bid.city} · Delivery: {bid.deliveryLeadWeeks}
                     </div>
                   </div>
                   <div className="sm:text-right tabular-nums">
@@ -198,7 +198,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
                       -{formatINR(bid.bidDiscount)}
                     </div>
                     <div className="text-[13px] text-ink-muted">
-                      Submitted {bid.bidTimestamp}
+                      Updated {bid.bidTimestamp}
                     </div>
                   </div>
                 </div>
@@ -214,7 +214,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
                 { label: "Torque", val: pool.specs.torque },
                 { label: "Transmission", val: pool.specs.transmission },
                 { label: "Economy", val: `${pool.specs.fuel} · ${pool.specs.mileage}` },
-                { label: "Delivery hub", val: pool.dealerLocationHub },
+                { label: "Delivery city", val: pool.dealerLocationHub },
               ].map((spec) => (
                 <div
                   key={spec.label}
@@ -251,7 +251,7 @@ export const PoolDetailModal: React.FC<PoolDetailModalProps> = ({
               }}
               className="btn-primary flex-1 sm:flex-initial"
             >
-              <span>Join syndicate cohort</span>
+              <span>Join this group</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

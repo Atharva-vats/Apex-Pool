@@ -63,7 +63,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
           <div>
             <p className="eyebrow">Step {Math.min(step, 3)} of 3</p>
             <h3 className="font-serif text-[26px] leading-[1.15] text-ink-primary mt-1">
-              Join {pool.make} {pool.model} cohort
+              Join {pool.make} {pool.model} group
             </h3>
           </div>
 
@@ -83,13 +83,13 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
             <div className="space-y-5">
               <div className="p-4 rounded-input bg-surface border border-line flex justify-between items-center tabular-nums">
                 <div>
-                  <div className="text-[13px] text-ink-muted">Unlocked discount</div>
+                  <div className="text-[13px] text-ink-muted">Current saving</div>
                   <div className="text-[18px] font-semibold text-accent">
                     {formatINR(pool.currentDiscount)} off
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[13px] text-ink-muted">Quorum</div>
+                  <div className="text-[13px] text-ink-muted">Group size</div>
                   <div className="text-[15px] font-medium text-ink-primary">
                     {pool.currentBuyers} of {pool.targetBuyers} buyers
                   </div>
@@ -98,7 +98,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
 
               <div className="space-y-2">
                 <label className="block text-[14px] font-medium text-ink-primary">
-                  Preferred exterior finish
+                  Preferred color
                 </label>
                 <div className="grid grid-cols-2 gap-2.5">
                   {[
@@ -125,7 +125,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
 
               <div className="space-y-2">
                 <label className="block text-[14px] font-medium text-ink-primary">
-                  Delivery metro hub
+                  Your city
                 </label>
                 <select
                   value={buyerCity}
@@ -144,7 +144,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
                 onClick={() => setStep(2)}
                 className="btn-primary w-full"
               >
-                <span>Continue to verification</span>
+                <span>Continue</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>
@@ -153,7 +153,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
           {step === 2 && (
             <div className="space-y-5">
               <p className="text-[14px] text-ink-secondary leading-[1.6]">
-                Only verified buyers enter the syndicate cohort so authorized dealership principals honor the sealed tender.
+                We verify each buyer so partner showrooms honor the group price on your official car invoice.
               </p>
 
               <div className="space-y-4">
@@ -200,7 +200,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
                   onClick={() => setStep(3)}
                   className="btn-primary w-2/3"
                 >
-                  <span>Proceed to escrow lock</span>
+                  <span>Review booking token</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -211,27 +211,27 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
             <form onSubmit={handleSubmitPledge} className="space-y-5">
               <div className="p-4 rounded-input bg-surface border border-line space-y-2">
                 <div className="flex items-center justify-between text-[15px] tabular-nums">
-                  <span className="text-ink-secondary">Escrow token</span>
+                  <span className="text-ink-secondary">Refundable booking token</span>
                   <span className="font-semibold text-accent">
                     {formatINR(pool.escrowDeposit)}
                   </span>
                 </div>
                 <p className="text-[13px] text-ink-secondary leading-[1.6]">
-                  Held securely in ICICI Syndicate Escrow. 100% refundable if the final dealership quote does not meet the locked {formatINR(pool.currentDiscount)} rebate.
+                  100% refundable at any time if you change your mind or if the final showroom quote doesn&apos;t include the {formatINR(pool.currentDiscount)} group discount.
                 </p>
               </div>
 
               <div className="p-4 rounded-input bg-surface border border-line space-y-2 text-[14px]">
                 <div className="flex justify-between">
-                  <span className="text-ink-muted">Buyer</span>
+                  <span className="text-ink-muted">Name</span>
                   <span className="font-medium text-ink-primary">{buyerName}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-muted">Finish</span>
+                  <span className="text-ink-muted">Color</span>
                   <span className="text-ink-primary">{preferredColor}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-ink-muted">Metro hub</span>
+                  <span className="text-ink-muted">City</span>
                   <span className="text-ink-primary">{buyerCity}</span>
                 </div>
               </div>
@@ -241,7 +241,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
                 disabled={isSubmitting}
                 className="btn-primary w-full"
               >
-                {isSubmitting ? "Locking syndicate slot..." : "Lock slot & join cohort"}
+                {isSubmitting ? "Reserving your spot..." : "Reserve spot & join group"}
               </button>
             </form>
           )}
@@ -253,17 +253,17 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
               </div>
 
               <div className="space-y-2">
-                <p className="eyebrow">Syndicate Member Pledged</p>
+                <p className="eyebrow">Spot reserved</p>
                 <h4 className="font-serif text-[28px] text-ink-primary">
-                  Slot locked successfully
+                  You&apos;re in the group
                 </h4>
                 <p className="text-[15px] text-ink-secondary max-w-sm mx-auto leading-[1.6]">
-                  Welcome aboard, <span className="font-medium text-ink-primary">{buyerName}</span>. Your {pool.make} {pool.model} allocation is registered in {buyerCity}.
+                  Welcome, <span className="font-medium text-ink-primary">{buyerName}</span>. Your spot for the {pool.make} {pool.model} in {buyerCity} is confirmed.
                 </p>
               </div>
 
               <div className="p-4 rounded-input bg-surface border border-line tabular-nums">
-                <div className="text-[12px] text-ink-muted">Voucher reference</div>
+                <div className="text-[12px] text-ink-muted">Booking reference</div>
                 <div className="text-[16px] font-semibold text-accent mt-0.5">
                   APX-{pool.id.substring(0, 4).toUpperCase()}-
                   {Math.floor(1000 + Math.random() * 9000)}
@@ -275,7 +275,7 @@ export const JoinPoolModal: React.FC<JoinPoolModalProps> = ({
                 onClick={handleResetAndClose}
                 className="btn-secondary w-full"
               >
-                Return to dashboard
+                Done
               </button>
             </div>
           )}

@@ -3,9 +3,9 @@ import "./globals.css";
 import { SyndicateProvider } from "@/context/SyndicateStore";
 
 export const metadata: Metadata = {
-  title: "Apex Pool — Collective Car Acquisition in India",
+  title: "Apex Pool — Buy your car together. Pay less.",
   description:
-    "Aggregate verified buyers in Delhi NCR, Gurugram, Mumbai, and Bengaluru to command direct dealer fleet pricing of ₹40,000 to ₹1,35,000+ off authorized dealership quotes.",
+    "Join other buyers in your city who want the same car. Dealers compete for your group, and everyone gets the best price.",
   keywords: [
     "group car buying India",
     "carpool syndicate",

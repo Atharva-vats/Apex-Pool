@@ -10,21 +10,21 @@ export const Footer: React.FC = () => {
       <div className="border-b border-line py-16 md:py-20">
         <div className="container-editorial grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8 space-y-3">
-            <p className="eyebrow">The Apex Syndicate Manifesto</p>
+            <p className="eyebrow">Our promise</p>
             <h3 className="font-serif text-[28px] md:text-[36px] leading-[1.15] text-ink-primary">
-              Democratizing institutional fleet leverage
+              Group buying power for everyday car buyers
             </h3>
             <p className="text-[15px] leading-[1.6] text-ink-secondary max-w-2xl">
-              Automobile dealerships in India operate on volume quotas set by manufacturers. Solo walk-in buyers absorb retail margin overhead. By organizing verified retail intent into structured cohorts, Apex Pool unlocks wholesale fleet terms for individual buyers.
+              Car dealerships give their best prices to bulk buyers. By bringing individual buyers in your city together, Apex Pool helps you get those same savings without the back-and-forth negotiation.
             </p>
           </div>
           <div className="lg:col-span-4">
             <div className="p-6 rounded-card bg-surface border border-line space-y-2">
               <div className="text-[15px] font-medium text-ink-primary">
-                Direct OEM Invoicing
+                Direct showroom billing
               </div>
               <p className="text-[14px] leading-[1.6] text-ink-secondary">
-                Zero third-party title transfers. Invoices are issued directly to the buyer by authorized dealerships.
+                Your car is billed straight to your name by an authorized dealership—no middlemen or extra transfers.
               </p>
             </div>
           </div>
@@ -39,7 +39,7 @@ export const Footer: React.FC = () => {
               Apex Pool
             </Link>
             <p className="text-[14px] leading-[1.6] text-ink-secondary max-w-sm">
-              India&apos;s collective vehicle acquisition syndicate across Delhi NCR, Gurugram, Mumbai, and Bengaluru.
+              India&apos;s group car-buying platform across Delhi NCR, Gurugram, Mumbai, and Bengaluru.
             </p>
             <div className="text-[13px] text-ink-muted">
               Mon – Sat · 09:00 – 20:00 IST
@@ -47,7 +47,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-[14px] font-medium text-ink-primary">Active Drops</div>
+            <div className="text-[14px] font-medium text-ink-primary">Active groups</div>
             <ul className="space-y-2 text-[14px]">
               <li>
                 <Link href="/pool/creta-n-line" className="hover:text-ink-primary transition-colors">
@@ -73,7 +73,7 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-[14px] font-medium text-ink-primary">Metro Hubs</div>
+            <div className="text-[14px] font-medium text-ink-primary">Cities</div>
             <ul className="space-y-2 text-[14px]">
               <li>Delhi NCR (Okhla Hub)</li>
               <li>Gurugram (Golf Course Rd)</li>
@@ -83,21 +83,21 @@ export const Footer: React.FC = () => {
           </div>
 
           <div className="space-y-3">
-            <div className="text-[14px] font-medium text-ink-primary">Platform</div>
+            <div className="text-[14px] font-medium text-ink-primary">Explore</div>
             <ul className="space-y-2 text-[14px]">
               <li>
                 <Link href="/explore" className="hover:text-ink-primary transition-colors">
-                  Showroom Grid
+                  Browse cars
                 </Link>
               </li>
               <li>
                 <Link href="/dealer" className="hover:text-ink-primary transition-colors">
-                  Dealer Bidding Terminal
+                  For dealers
                 </Link>
               </li>
               <li>
                 <Link href="/#how-it-works" className="hover:text-ink-primary transition-colors">
-                  Escrow Safeguard Framework
+                  Refundable token protection
                 </Link>
               </li>
             </ul>
@@ -106,7 +106,7 @@ export const Footer: React.FC = () => {
 
         <div className="mt-12 pt-8 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] text-ink-muted">
           <div>© 2026 Apex Pool India Private Limited. All rights reserved.</div>
-          <div>Direct Dealership Billing · Escrow Protected</div>
+          <div>Direct showroom billing · 100% refundable booking token</div>
         </div>
       </div>
     </footer>

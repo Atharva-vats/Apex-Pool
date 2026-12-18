@@ -15,19 +15,19 @@ interface PlaceBidDrawerProps {
 }
 
 const AVAILABLE_PERKS = [
-  "Zero Handling / Depot Charges (Waived)",
-  "5-Year Extended Warranty Included",
-  "Ceramic Paint Protection Coating",
-  "Official 3D Floor Matting & Boot Liner",
-  "Priority Factory Allocation Dispatch",
-  "Complimentary 1-Yr Roadside Assistance",
+  "Zero handling charges (waived)",
+  "5-year extended warranty included",
+  "Ceramic paint coating",
+  "Official 3D floor mats & boot liner",
+  "Priority delivery from stock",
+  "Complimentary 1-year roadside assistance",
 ];
 
 const DELIVERY_WINDOWS = [
-  "7 to 10 Days (Immediate Stockyard Dispatch)",
-  "2 Weeks (Factory Batch In-Transit)",
-  "3 Weeks (Next Monthly Allocation)",
-  "4 Weeks",
+  "7 to 10 days (ready stock)",
+  "2 weeks (in transit)",
+  "3 weeks (next batch)",
+  "4 weeks",
 ];
 
 export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
@@ -36,16 +36,16 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
   pool,
   onSubmitBid,
 }) => {
-  const [dealerName, setDealerName] = useState("Tafe Access Flagship Principal");
+  const [dealerName, setDealerName] = useState("Tafe Access Skoda, Bengaluru");
   const [discountAmount, setDiscountAmount] = useState<number>(
     pool ? pool.currentDiscount + 10000 : 75000
   );
   const [selectedPerks, setSelectedPerks] = useState<string[]>([
-    "Zero Handling / Depot Charges (Waived)",
-    "Priority Factory Allocation Dispatch",
+    "Zero handling charges (waived)",
+    "Priority delivery from stock",
   ]);
   const [deliveryWindow, setDeliveryWindow] = useState(
-    "2 Weeks (Factory Batch In-Transit)"
+    "2 weeks (in transit)"
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -119,9 +119,9 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
           {/* Header */}
           <div className="p-6 border-b border-line bg-surface sticky top-0 z-20 flex items-center justify-between">
             <div>
-              <p className="eyebrow">Authorized Dealer Tender</p>
+              <p className="eyebrow">Authorized dealer offer</p>
               <h3 className="font-serif text-[28px] leading-[1.15] text-ink-primary mt-1">
-                Place bulk fleet bid
+                Send group offer
               </h3>
             </div>
 
@@ -143,7 +143,7 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                 <div className="p-5 rounded-card bg-canvas border border-line space-y-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <div className="text-[13px] text-ink-muted">Target cohort</div>
+                      <div className="text-[13px] text-ink-muted">Buyer group</div>
                       <div className="font-serif text-[24px] leading-[1.15] text-ink-primary">
                         {pool.make} {pool.model}
                       </div>
@@ -152,36 +152,36 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                     <div className="text-right">
                       <div className="text-[13px] text-ink-muted">Ready buyers</div>
                       <div className="text-[18px] font-semibold text-savings tabular-nums">
-                        {pool.currentBuyers} units
+                        {pool.currentBuyers} buyers
                       </div>
                     </div>
                   </div>
 
                   <div className="pt-3 border-t border-line flex justify-between text-[14px] tabular-nums">
-                    <span className="text-ink-secondary">Current highest rebate</span>
+                    <span className="text-ink-secondary">Current best discount</span>
                     <span className="font-semibold text-accent">
                       {formatINR(pool.currentDiscount)} / car
                     </span>
                   </div>
                   <div className="flex justify-between text-[14px] tabular-nums">
-                    <span className="text-ink-secondary">Gross batch volume</span>
+                    <span className="text-ink-secondary">Total group value</span>
                     <span className="font-medium text-ink-primary">
                       {formatINR(totalBatchGross, true)}
                     </span>
                   </div>
                 </div>
 
-                {/* Principal Name */}
+                {/* Dealership Name */}
                 <div className="space-y-2">
                   <label className="block text-[14px] font-medium text-ink-primary">
-                    Dealership principal / group name
+                    Showroom / dealership name
                   </label>
                   <input
                     type="text"
                     required
                     value={dealerName}
                     onChange={(e) => setDealerName(e.target.value)}
-                    placeholder="e.g. Landmark Auto Flagship Principal"
+                    placeholder="e.g. Landmark Motors, South Delhi"
                     className="input-editorial"
                   />
                 </div>
@@ -190,10 +190,10 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                 <div className="p-5 rounded-card bg-canvas border border-line space-y-3">
                   <div className="flex items-baseline justify-between gap-2">
                     <label className="text-[14px] font-medium text-ink-primary">
-                      Per-car cash discount (₹)
+                      Discount per car (₹)
                     </label>
                     <span className="text-[13px] text-accent tabular-nums">
-                      Min recommended: {formatINR(pool.currentDiscount + 5000)}
+                      Suggested: {formatINR(pool.currentDiscount + 5000)}
                     </span>
                   </div>
 
@@ -209,13 +209,13 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
 
                   <div className="pt-2 space-y-1.5 text-[14px] tabular-nums">
                     <div className="flex justify-between text-ink-secondary">
-                      <span>Total batch concession ({pool.currentBuyers} cars)</span>
+                      <span>Total discount across {pool.currentBuyers} cars</span>
                       <span className="text-accent font-medium">
                         -{formatINR(totalBatchConcession)}
                       </span>
                     </div>
                     <div className="flex justify-between text-ink-secondary">
-                      <span>Net showroom invoiced value</span>
+                      <span>Estimated showroom billing</span>
                       <span className="text-savings font-semibold">
                         {formatINR(netBatchInvoice, true)}
                       </span>
@@ -226,7 +226,7 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                 {/* Value-Add Perks */}
                 <div className="space-y-2.5">
                   <label className="block text-[14px] font-medium text-ink-primary">
-                    Value-add perks included
+                    Extra benefits included
                   </label>
                   <div className="flex flex-wrap gap-2">
                     {AVAILABLE_PERKS.map((perk) => {
@@ -277,7 +277,7 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                 </div>
 
                 <p className="text-[13px] leading-[1.6] text-ink-muted">
-                  Submitting this tender binds your dealership to honor individual billing at this discount if awarded the cohort.
+                  Sending this offer commits your dealership to honor this discount for every buyer in the group.
                 </p>
 
                 <button
@@ -286,10 +286,10 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                   className="btn-primary w-full"
                 >
                   {isSubmitting ? (
-                    <span>Submitting tender...</span>
+                    <span>Sending offer...</span>
                   ) : (
                     <>
-                      <span>Submit bulk fleet tender</span>
+                      <span>Send offer to buyer group</span>
                       <ArrowRight className="w-4 h-4" />
                     </>
                   )}
@@ -302,26 +302,26 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <p className="eyebrow">Tender Broadcast Live</p>
+                  <p className="eyebrow">Offer live</p>
                   <h4 className="font-serif text-[28px] text-ink-primary">
-                    Bulk bid submitted
+                    Group offer sent
                   </h4>
                   <p className="text-[15px] text-ink-secondary max-w-sm mx-auto leading-[1.6]">
                     Your offer of{" "}
                     <span className="font-semibold text-accent tabular-nums">
                       {formatINR(discountAmount)} / car
                     </span>{" "}
-                    for {pool.make} {pool.model} is now live in the Deal Room.
+                    for the {pool.make} {pool.model} group is now visible to buyers.
                   </p>
                 </div>
 
                 <div className="p-5 rounded-card bg-canvas border border-line text-left space-y-2.5 text-[14px] tabular-nums">
                   <div className="flex justify-between">
-                    <span className="text-ink-muted">Dealer principal</span>
+                    <span className="text-ink-muted">Dealership</span>
                     <span className="font-medium text-ink-primary">{dealerName}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-ink-muted">Net batch invoice</span>
+                    <span className="text-ink-muted">Estimated billing</span>
                     <span className="font-semibold text-savings">
                       {formatINR(netBatchInvoice, true)}
                     </span>
@@ -337,7 +337,7 @@ export const PlaceBidDrawer: React.FC<PlaceBidDrawerProps> = ({
                   onClick={handleFinish}
                   className="btn-secondary w-full"
                 >
-                  Return to bidding terminal
+                  Back to dealer desk
                 </button>
               </div>
             )}

@@ -45,19 +45,15 @@ export const Hero: React.FC<HeroProps> = ({
             className="lg:col-span-6 flex flex-col space-y-6"
           >
             <p className="eyebrow">
-              Collective Acquisition · {currentCityObj.name}
+              Group car buying · {currentCityObj.name}
             </p>
 
             <h1 className="font-serif text-[44px] sm:text-[56px] lg:text-[72px] xl:text-[80px] leading-[1.02] tracking-display text-ink-primary">
-              Buy together. Command fleet pricing.
+              Buy your car together. Pay less.
             </h1>
 
             <p className="text-[16px] sm:text-[17px] leading-[1.6] text-ink-secondary max-w-lg">
-              We aggregate verified buyers in your city to negotiate{" "}
-              <span className="text-accent font-semibold tabular-nums">
-                ₹40,000 to ₹1,20,000+ off
-              </span>{" "}
-              authorized dealership quotes through direct fleet tenders.
+              Join other buyers in your city who want the same car. Dealers compete for your group, and everyone gets the best price.
             </p>
 
             {/* Restrained Metric Row */}
@@ -67,7 +63,7 @@ export const Hero: React.FC<HeroProps> = ({
                   ₹4.82 Cr
                 </div>
                 <div className="text-[14px] text-ink-muted mt-0.5">
-                  Volume locked
+                  Saved by buyers
                 </div>
               </div>
               <div>
@@ -75,7 +71,7 @@ export const Hero: React.FC<HeroProps> = ({
                   ₹86,500
                 </div>
                 <div className="text-[14px] text-ink-muted mt-0.5">
-                  Average savings
+                  Average saving
                 </div>
               </div>
               <div>
@@ -83,7 +79,7 @@ export const Hero: React.FC<HeroProps> = ({
                   100%
                 </div>
                 <div className="text-[14px] text-ink-muted mt-0.5">
-                  OEM invoiced
+                  Showroom billed
                 </div>
               </div>
             </div>
@@ -113,11 +109,11 @@ export const Hero: React.FC<HeroProps> = ({
                     Mahindra XUV700 AX7L AWD
                   </div>
                   <div className="text-[14px] text-ink-secondary tabular-nums">
-                    22 of 25 buyers locked · Closes in 2 days
+                    22 of 25 buyers joined · Closes in 2 days
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="text-[14px] text-ink-muted">Unlocked cut</div>
+                  <div className="text-[14px] text-ink-muted">Group saving</div>
                   <div className="text-[18px] font-semibold text-accent tabular-nums">
                     ₹1,12,000 off
                   </div>
@@ -148,9 +144,9 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <MapPin className="w-4 h-4 text-accent shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-[12px] text-ink-muted">Metro hub</div>
+                    <div className="text-[12px] text-ink-muted">Your city</div>
                     <div className="text-[15px] font-medium text-ink-primary truncate tabular-nums">
-                      {currentCityObj.name} · {currentCityObj.activeSyndicates} pools
+                      {currentCityObj.name} · {currentCityObj.activeSyndicates} groups
                     </div>
                   </div>
                 </div>
@@ -164,7 +160,7 @@ export const Hero: React.FC<HeroProps> = ({
               {isCityDropdownOpen && (
                 <div className="absolute left-0 bottom-full mb-2 w-full sm:w-80 card-editorial p-2 z-50">
                   <div className="px-3 py-2 text-[12px] text-ink-muted border-b border-line">
-                    Select metro territory
+                    Select your city
                   </div>
                   <div className="mt-1 space-y-1">
                     {CITIES.map((city) => (
@@ -212,7 +208,7 @@ export const Hero: React.FC<HeroProps> = ({
                 <div className="flex items-center gap-3 min-w-0">
                   <Car className="w-4 h-4 text-ink-secondary shrink-0" />
                   <div className="min-w-0">
-                    <div className="text-[12px] text-ink-muted">Vehicle segment</div>
+                    <div className="text-[12px] text-ink-muted">Car type</div>
                     <div className="text-[15px] font-medium text-ink-primary truncate">
                       {selectedSegment}
                     </div>
@@ -228,7 +224,7 @@ export const Hero: React.FC<HeroProps> = ({
               {isSegmentDropdownOpen && (
                 <div className="absolute left-0 bottom-full mb-2 w-full sm:w-64 card-editorial p-2 z-50">
                   <div className="px-3 py-2 text-[12px] text-ink-muted border-b border-line">
-                    Filter by vehicle category
+                    Filter by car type
                   </div>
                   <div className="mt-1 space-y-1">
                     {segments.map((segment) => (
@@ -262,7 +258,7 @@ export const Hero: React.FC<HeroProps> = ({
               onClick={onEnterPools}
               className="btn-primary sm:px-8 shrink-0"
             >
-              <span>Enter Active Pools</span>
+              <span>See active groups</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

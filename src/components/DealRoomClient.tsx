@@ -104,11 +104,11 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
             className="inline-flex items-center gap-2 text-[15px] text-ink-secondary hover:text-ink-primary transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            <span>Back to showroom</span>
+            <span>Back to all cars</span>
           </Link>
 
           <span className="text-[14px] text-ink-secondary tabular-nums">
-            Sealed bidding active · Closes {car.closingDate}
+            Dealer offers open · Closes {car.closingDate}
           </span>
         </div>
 
@@ -176,7 +176,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                 </div>
 
                 <div className="pt-4 border-t border-line space-y-2.5">
-                  <div className="text-[14px] text-ink-secondary">Powertrain</div>
+                  <div className="text-[14px] text-ink-secondary">Fuel type</div>
                   <div className="flex flex-wrap items-center gap-2">
                     {car.availableFuels.map((fuel) => (
                       <button
@@ -197,10 +197,10 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               </div>
             </div>
 
-            {/* Syndicate Telemetry Card */}
+            {/* Group Summary Card */}
             <div className="card-editorial p-6 space-y-5">
               <div className="flex items-center justify-between border-b border-line pb-4">
-                <p className="eyebrow">Syndicate Telemetry</p>
+                <p className="eyebrow">Live group status</p>
                 <span className="text-[13px] text-ink-muted">
                   {car.cityHubTelemetry.cityHubName}
                 </span>
@@ -208,21 +208,21 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <div className="text-[13px] text-ink-muted">Active in city</div>
+                  <div className="text-[13px] text-ink-muted">Buyers in city</div>
                   <div className="text-[20px] font-semibold text-ink-primary tabular-nums mt-0.5">
                     {car.cityHubTelemetry.activeMembersInCity}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[13px] text-ink-muted">Next milestone</div>
+                  <div className="text-[13px] text-ink-muted">Next goal</div>
                   <div className="text-[20px] font-semibold text-accent tabular-nums mt-0.5">
                     {formatINR(car.cityHubTelemetry.nextMilestoneDiscount)}
                   </div>
                 </div>
 
                 <div>
-                  <div className="text-[13px] text-ink-muted">Deal lock</div>
+                  <div className="text-[13px] text-ink-muted">Time left</div>
                   <div className="text-[20px] font-semibold text-ink-primary tabular-nums mt-0.5">
                     {String(timeLeft.days).padStart(2, "0")}d :{" "}
                     {String(timeLeft.hours).padStart(2, "0")}h :{" "}
@@ -234,7 +234,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               <div className="space-y-2 pt-2 border-t border-line">
                 <div className="flex justify-between text-[14px] tabular-nums">
                   <span className="text-ink-secondary">
-                    Cohort quorum:{" "}
+                    Group progress:{" "}
                     <span className="font-medium text-ink-primary">
                       {car.currentBuyers} / {car.targetBuyers} buyers
                     </span>
@@ -257,13 +257,13 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
             <section className="card-editorial p-6 sm:p-8 space-y-6">
               <div className="flex items-baseline justify-between gap-4">
                 <div>
-                  <p className="eyebrow">Volume Tier Stepper</p>
+                  <p className="eyebrow">Group discounts</p>
                   <h2 className="font-serif text-[28px] md:text-[32px] leading-[1.15] text-ink-primary mt-1">
-                    Price drops as buyers join
+                    Price drops as more buyers join
                   </h2>
                 </div>
                 <span className="text-[14px] font-medium text-savings shrink-0">
-                  Tier 2 active
+                  Level 2 unlocked
                 </span>
               </div>
 
@@ -276,7 +276,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                     </span>
                     <div>
                       <div className="text-[15px] font-medium text-ink-primary">
-                        Tier 1 · 5 buyers reached
+                        Level 1 · 5 buyers joined
                       </div>
                       <div className="text-[14px] text-ink-secondary tabular-nums">
                         ₹25,000 cash discount
@@ -294,7 +294,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                     </span>
                     <div>
                       <div className="text-[15px] font-semibold text-ink-primary">
-                        Tier 2 · 15 buyers (Active)
+                        Level 2 · 15 buyers (Current)
                       </div>
                       <div className="text-[14px] text-accent tabular-nums">
                         {formatINR(car.currentDiscount)} cash discount + official accessories kit
@@ -314,10 +314,10 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                     </span>
                     <div>
                       <div className="text-[15px] font-medium text-ink-primary tabular-nums">
-                        Tier 3 · 25 buyers ({Math.max(1, car.targetBuyers - car.currentBuyers)} spots left)
+                        Level 3 · 25 buyers ({Math.max(1, car.targetBuyers - car.currentBuyers)} spots left)
                       </div>
                       <div className="text-[14px] text-ink-secondary tabular-nums">
-                        {formatINR(car.targetDiscount)} cash discount + corporate bonus
+                        {formatINR(car.targetDiscount)} cash discount + bonus benefits
                       </div>
                     </div>
                   </div>
@@ -328,7 +328,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               </div>
 
               <p className="text-[14px] leading-[1.6] text-ink-muted">
-                When the cohort reaches {car.targetBuyers} buyers before closing, every member retroactively receives the Tier 3 {formatINR(car.targetDiscount)} reduction on their dealership invoice.
+                When {car.targetBuyers} buyers join before closing, everyone in the group automatically gets the full {formatINR(car.targetDiscount)} discount on their showroom bill.
               </p>
             </section>
 
@@ -336,13 +336,13 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
             <section className="card-editorial p-6 sm:p-8 space-y-6">
               <div className="flex items-baseline justify-between gap-4">
                 <div>
-                  <p className="eyebrow">Price Comparator</p>
+                  <p className="eyebrow">Price breakdown</p>
                   <h2 className="font-serif text-[28px] md:text-[32px] leading-[1.15] text-ink-primary mt-1">
-                    Solo quote vs. Syndicate price
+                    Showroom price vs. Group price
                   </h2>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-[13px] text-ink-muted">Net savings</div>
+                  <div className="text-[13px] text-ink-muted">Total saving</div>
                   <div className="text-[20px] font-semibold text-accent tabular-nums">
                     {formatINR(totalNetSavings)}
                   </div>
@@ -353,10 +353,10 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               <div className="p-4 rounded-input bg-canvas border border-line flex items-center justify-between gap-4">
                 <div>
                   <div className="text-[15px] font-medium text-ink-primary tabular-nums">
-                    Group insurance subvention (save {formatINR(insuranceSavingsAmount)})
+                    Group insurance discount (save {formatINR(insuranceSavingsAmount)})
                   </div>
                   <div className="text-[14px] text-ink-secondary">
-                    Replaces showroom insurance markup with institutional 0-Dep fleet coverage.
+                    Switch from standard showroom insurance to a zero-depreciation group policy.
                   </div>
                 </div>
 
@@ -366,7 +366,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                   className={`w-12 h-7 rounded-full transition-colors relative flex items-center px-1 shrink-0 ${
                     selfInsureSavings ? "bg-accent" : "bg-line"
                   }`}
-                  aria-label="Toggle syndicate insurance"
+                  aria-label="Toggle group insurance discount"
                 >
                   <span
                     className={`w-5 h-5 rounded-full bg-surface transition-transform ${
@@ -380,12 +380,12 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               <div className="space-y-3 text-[15px] tabular-nums">
                 <div className="grid grid-cols-12 pb-3 border-b border-line text-[13px] text-ink-muted">
                   <div className="col-span-6">Component</div>
-                  <div className="col-span-3 text-right">Solo quote</div>
-                  <div className="col-span-3 text-right text-accent font-medium">Syndicate</div>
+                  <div className="col-span-3 text-right">Showroom price</div>
+                  <div className="col-span-3 text-right text-accent font-medium">Group price</div>
                 </div>
 
                 <div className="grid grid-cols-12 py-2 border-b border-line">
-                  <div className="col-span-6 text-ink-secondary">Ex-showroom price</div>
+                  <div className="col-span-6 text-ink-secondary">Car price</div>
                   <div className="col-span-3 text-right text-ink-muted line-through">
                     {formatINR(variantExShowroom)}
                   </div>
@@ -407,7 +407,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                     Zero-Dep insurance
                     {selfInsureSavings && (
                       <span className="block text-[13px] text-savings">
-                        Fleet rate applied
+                        Group rate applied
                       </span>
                     )}
                   </div>
@@ -420,7 +420,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                 </div>
 
                 <div className="grid grid-cols-12 py-2 border-b border-line">
-                  <div className="col-span-6 text-ink-secondary">Dealer handling &amp; depot fee</div>
+                  <div className="col-span-6 text-ink-secondary">Dealer handling fee</div>
                   <div className="col-span-3 text-right text-ink-muted line-through">
                     {formatINR(standardLogisticsFee)}
                   </div>
@@ -455,10 +455,10 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               <div className="p-5 rounded-input bg-surface-subtle border border-line flex items-center justify-between gap-4">
                 <div>
                   <div className="text-[14px] font-medium text-ink-primary">
-                    Net on-road savings
+                    Your on-road saving
                   </div>
                   <div className="text-[13px] text-ink-secondary">
-                    Applied directly on your authorized dealer invoice
+                    Deducted directly on your showroom bill
                   </div>
                 </div>
                 <div className="text-[24px] font-semibold text-accent tabular-nums shrink-0">
@@ -467,17 +467,17 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
               </div>
             </section>
 
-            {/* 3. Verified Dealer Bids */}
+            {/* 3. Verified Dealer Offers */}
             <section className="card-editorial p-6 sm:p-8 space-y-5">
               <div className="flex items-baseline justify-between">
                 <div>
-                  <p className="eyebrow">Live Dealer Bids</p>
+                  <p className="eyebrow">Live dealer offers</p>
                   <h2 className="font-serif text-[28px] leading-[1.15] text-ink-primary mt-1">
-                    Submitted dealership tenders
+                    Showrooms competing for your group
                   </h2>
                 </div>
                 <span className="text-[13px] text-savings font-medium">
-                  Verified principals
+                  Authorized dealers
                 </span>
               </div>
 
@@ -518,7 +518,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
         <div className="container-editorial flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-8 w-full sm:w-auto justify-between sm:justify-start">
             <div>
-              <div className="text-[13px] text-ink-muted">Estimated on-road</div>
+              <div className="text-[13px] text-ink-muted">Group on-road price</div>
               <div className="text-[22px] font-semibold text-ink-primary tabular-nums flex items-baseline gap-2.5">
                 <span>{formatINR(syndicateOnRoadPrice)}</span>
                 <span className="text-[14px] text-ink-muted line-through font-normal hidden sm:inline">
@@ -528,14 +528,14 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
             </div>
 
             <div className="hidden md:block pl-8 border-l border-line">
-              <div className="text-[13px] text-ink-muted">Total savings</div>
+              <div className="text-[13px] text-ink-muted">Total saving</div>
               <div className="text-[16px] font-semibold text-savings tabular-nums">
                 -{formatINR(totalNetSavings)}
               </div>
             </div>
 
             <div className="hidden lg:block pl-8 border-l border-line">
-              <div className="text-[13px] text-ink-muted">Cohort quorum</div>
+              <div className="text-[13px] text-ink-muted">Group progress</div>
               <div className="text-[16px] font-medium text-ink-primary tabular-nums">
                 {car.currentBuyers} / {car.targetBuyers} buyers
               </div>
@@ -546,7 +546,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
             {hasUserLockedSpot ? (
               <div className="h-12 px-6 rounded-full bg-savings-tint border border-savings text-savings text-[15px] font-medium flex items-center justify-center gap-2">
                 <CheckCircle2 className="w-4 h-4" />
-                <span>Allocation reserved</span>
+                <span>Spot reserved in this group</span>
               </div>
             ) : (
               <button
@@ -554,7 +554,7 @@ export function DealRoomClient({ id }: DealRoomClientProps) {
                 onClick={() => setIsCheckoutOpen(true)}
                 className="btn-primary w-full sm:w-auto px-8"
               >
-                Lock Spot (₹999 Refundable Token)
+                Join this group (₹999 refundable token)
               </button>
             )}
           </div>

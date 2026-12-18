@@ -84,20 +84,20 @@ export default function ExplorePage() {
         <div className="container-editorial">
           {/* Header */}
           <div className="mb-12 space-y-4">
-            <p className="eyebrow">National Fleet Inventory</p>
+            <p className="eyebrow">All active cars</p>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
               <div className="space-y-2">
                 <h1 className="font-serif text-[40px] sm:text-[52px] md:text-[64px] leading-[1.05] tracking-display text-ink-primary">
-                  Syndicate showroom
+                  Browse cars
                 </h1>
                 <p className="text-[16px] leading-[1.6] text-ink-secondary max-w-2xl">
-                  Browse active buyer cohorts with verified dealership tenders. Reserve an allocation with a 100% refundable escrow token.
+                  Explore active buyer groups with live dealer offers in your city. Join with a ₹999 refundable booking token.
                 </p>
               </div>
 
               <div className="flex items-center gap-4 shrink-0">
                 <span className="text-[14px] text-ink-secondary tabular-nums">
-                  Showing <span className="font-medium text-ink-primary">{filteredCars.length}</span> of {CAR_POOLS.length} cohorts
+                  Showing <span className="font-medium text-ink-primary">{filteredCars.length}</span> of {CAR_POOLS.length} groups
                 </span>
                 {isAnyFilterActive && (
                   <button
@@ -118,7 +118,7 @@ export default function ExplorePage() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* City Filter */}
               <div className="space-y-2.5">
-                <div className="text-[13px] font-medium text-ink-secondary">City hub</div>
+                <div className="text-[13px] font-medium text-ink-secondary">City</div>
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
@@ -129,7 +129,7 @@ export default function ExplorePage() {
                         : "bg-transparent text-ink-secondary border-line hover:bg-surface-subtle hover:text-ink-primary"
                     }`}
                   >
-                    All metros
+                    All cities
                   </button>
                   {CITIES.map((c) => (
                     <button
@@ -150,7 +150,7 @@ export default function ExplorePage() {
 
               {/* Brand Filter */}
               <div className="space-y-2.5">
-                <div className="text-[13px] font-medium text-ink-secondary">Manufacturer</div>
+                <div className="text-[13px] font-medium text-ink-secondary">Brand</div>
                 <div className="flex flex-wrap items-center gap-2">
                   {brands.map((b) => (
                     <button
@@ -173,7 +173,7 @@ export default function ExplorePage() {
             <div className="border-t border-line pt-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Fuel Filter */}
               <div className="space-y-2.5">
-                <div className="text-[13px] font-medium text-ink-secondary">Powertrain</div>
+                <div className="text-[13px] font-medium text-ink-secondary">Fuel type</div>
                 <div className="flex flex-wrap items-center gap-2">
                   {fuelTypes.map((fuel) => (
                     <button
@@ -195,7 +195,7 @@ export default function ExplorePage() {
               {/* Price Bracket Filter */}
               <div className="space-y-2.5">
                 <div className="text-[13px] font-medium text-ink-secondary">
-                  Price bracket (Ex-showroom)
+                  Price range (showroom price)
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
                   {priceBrackets.map((bracket) => (
@@ -275,7 +275,7 @@ export default function ExplorePage() {
                           <div className="p-4 rounded-input bg-canvas border border-line space-y-3">
                             <div className="flex items-baseline justify-between gap-2">
                               <span className="text-[14px] text-ink-secondary">
-                                Unlocked savings
+                                Current saving
                               </span>
                               <span className="text-[17px] font-semibold text-accent tabular-nums">
                                 {formatINR(car.currentDiscount)} off
@@ -291,9 +291,9 @@ export default function ExplorePage() {
                               </div>
                               <div className="flex items-center justify-between text-[13px] text-ink-muted tabular-nums">
                                 <span>
-                                  {car.currentBuyers} / {car.targetBuyers} buyers locked
+                                  {car.currentBuyers} / {car.targetBuyers} buyers joined
                                 </span>
-                                <span>{fillPercent}% filled</span>
+                                <span>{fillPercent}% full</span>
                               </div>
                             </div>
                           </div>
@@ -301,13 +301,13 @@ export default function ExplorePage() {
                           {/* Lakh Price Comparison */}
                           <div className="flex items-baseline justify-between pt-1">
                             <div>
-                              <div className="text-[13px] text-ink-muted">Ex-showroom</div>
+                              <div className="text-[13px] text-ink-muted">Showroom price</div>
                               <div className="text-[15px] text-ink-secondary line-through tabular-nums">
                                 ₹{exShowroomLakh} L
                               </div>
                             </div>
                             <div className="text-right">
-                              <div className="text-[13px] text-ink-muted">Syndicate target</div>
+                              <div className="text-[13px] text-ink-muted">Group price</div>
                               <div className="text-[20px] font-semibold text-ink-primary tabular-nums">
                                 ₹{syndicateLakh} L
                               </div>
@@ -318,7 +318,7 @@ export default function ExplorePage() {
 
                       <div className="px-6 pb-6 pt-4 border-t border-line">
                         <Link href={`/pool/${car.id}`} className="btn-primary w-full">
-                          <span>Enter Deal Room</span>
+                          <span>Join this group</span>
                           <ArrowRight className="w-4 h-4" />
                         </Link>
                       </div>
@@ -330,10 +330,10 @@ export default function ExplorePage() {
           ) : (
             <div className="card-editorial p-12 text-center max-w-lg mx-auto space-y-4">
               <h3 className="font-serif text-[28px] text-ink-primary">
-                No cohorts match your filters
+                No buyer groups match your filters
               </h3>
               <p className="text-[15px] text-ink-secondary leading-[1.6]">
-                Try adjusting your city, powertrain, or price bracket selection to view available pools.
+                Try adjusting your city, fuel type, or price range to see available car groups.
               </p>
               <button type="button" onClick={resetFilters} className="btn-primary">
                 Reset all filters

@@ -59,14 +59,13 @@
     }
   }
 
-  /* Sparingly used 12px uppercase eyebrow */
+  /* Sparingly used 12px sentence-case eyebrow */
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 13px;
     line-height: 1.4;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--color-text-muted);
   }
 

@@ -39,9 +39,9 @@ export const MemberAccessModal: React.FC<MemberAccessModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-5 border-b border-line">
           <div>
-            <p className="eyebrow">Member Portal</p>
+            <p className="eyebrow">Buyer sign in</p>
             <h3 className="font-serif text-[28px] leading-[1.1] text-ink-primary mt-1">
-              Cohort member access
+              Sign in to your group
             </h3>
           </div>
 
@@ -59,12 +59,12 @@ export const MemberAccessModal: React.FC<MemberAccessModalProps> = ({
         {!isSuccess ? (
           <form onSubmit={handleSubmit} className="mt-6 space-y-5">
             <p className="text-[15px] text-ink-secondary leading-[1.6]">
-              Enter your registered mobile number to view sealed dealership tender documents and delivery allocation timelines.
+              Enter your registered mobile number to check live dealer offers and your delivery timeline.
             </p>
 
             <div className="space-y-1.5">
               <label className="block text-[14px] font-medium text-ink-primary">
-                Registered mobile number
+                Mobile number
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[15px] text-ink-muted tabular-nums">
@@ -87,10 +87,10 @@ export const MemberAccessModal: React.FC<MemberAccessModalProps> = ({
               className="btn-primary w-full"
             >
               {isVerifying ? (
-                <span>Verifying credentials...</span>
+                <span>Sending code...</span>
               ) : (
                 <>
-                  <span>Request syndicate OTP</span>
+                  <span>Get login OTP</span>
                   <ArrowRight className="w-4 h-4" />
                 </>
               )}
@@ -103,23 +103,23 @@ export const MemberAccessModal: React.FC<MemberAccessModalProps> = ({
             </div>
             <div className="space-y-1">
               <div className="text-[17px] font-semibold text-ink-primary">
-                OTP transmitted via SMS
+                OTP sent via SMS
               </div>
               <p className="text-[14px] text-ink-secondary tabular-nums">
-                Access code dispatched to +91 {phoneNumber}. Demo session authorized.
+                Sent to +91 {phoneNumber}. Demo session signed in.
               </p>
             </div>
 
             <div className="p-4 rounded-input bg-canvas border border-line text-left space-y-1.5">
-              <div className="text-[12px] text-ink-muted">Active member cohort</div>
+              <div className="text-[12px] text-ink-muted">Your active group</div>
               <div className="text-[15px] font-medium text-ink-primary">
-                Mahindra XUV700 AX7L · Gurugram Hub
+                Mahindra XUV700 AX7L · Gurugram
               </div>
               <div className="text-[14px] text-accent font-medium tabular-nums">
-                Tier 2 unlocked (₹1,12,000 off)
+                Level 2 unlocked (₹1,12,000 off)
               </div>
               <div className="text-[13px] text-ink-secondary">
-                Winning dealer: Koncept Mahindra Superhub
+                Best offer: Sohna Road Mahindra, Gurugram
               </div>
             </div>
 
@@ -128,7 +128,7 @@ export const MemberAccessModal: React.FC<MemberAccessModalProps> = ({
               onClick={handleReset}
               className="btn-secondary w-full"
             >
-              Close portal
+              Close
             </button>
           </div>
         )}

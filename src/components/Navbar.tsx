@@ -23,11 +23,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
   }, []);
 
   const navLinks = [
-    { label: "Showroom", href: "/explore" },
-    { label: "Dealer Desk", href: "/dealer" },
-    { label: "Active Pools", href: "/#active-pools" },
-    { label: "How It Works", href: "/#how-it-works" },
-    { label: "Calculator", href: "/#calculator" },
+    { label: "Cars", href: "/explore" },
+    { label: "How it works", href: "/#how-it-works" },
+    { label: "Savings calculator", href: "/#calculator" },
+    { label: "For dealers", href: "/dealer" },
   ];
 
   return (
@@ -73,7 +72,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
               onClick={onOpenMemberAccess}
               className="btn-secondary"
             >
-              Member Access
+              Sign in
             </button>
           </div>
 
@@ -112,7 +111,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
                 }}
                 className="btn-primary w-full"
               >
-                Member Access
+                Sign in
               </button>
             </div>
           </div>

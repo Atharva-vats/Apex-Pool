@@ -16,8 +16,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const pool = CAR_POOLS.find((c) => c.id === params.id) || CAR_POOLS[0];
   return {
-    title: `${pool.make} ${pool.model} Syndicate Deal Room | APEX POOL`,
-    description: `Join verified buyers for ${pool.make} ${pool.model}. Command live fleet discounts of up to ${pool.targetDiscount} INR off authorized showroom quotes.`,
+    title: `${pool.make} ${pool.model} — Group Buying | Apex Pool`,
+    description: `Join buyers in your city for the ${pool.make} ${pool.model}. Save up to ₹${pool.targetDiscount.toLocaleString("en-IN")} off showroom quotes.`,
   };
 }
 
