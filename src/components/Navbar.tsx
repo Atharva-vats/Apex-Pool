@@ -31,11 +31,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        isScrolled
-          ? "bg-surface/95 backdrop-blur-md border-b border-line"
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${isScrolled
+          ? "bg-surface/95 backdrop-blur-[50px] border-b border-line"
           : "bg-canvas/90 backdrop-blur-sm border-b border-line"
-      }`}
+        }`}
     >
       <div className="container-editorial">
         <nav className="flex items-center justify-between h-20">
