@@ -151,7 +151,7 @@ export const CAR_POOLS: CarPool[] = [
     closingDate: "Nov 27, 2026",
     activeCity: "gurugram",
     availableCities: ["delhi-ncr", "gurugram", "mumbai", "bengaluru"],
-    imageUrl: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1400&q=80",
+    imageUrl: "/images/hero-xuv700.jpg",
     studioGlowColor: "rgba(245, 158, 11, 0.2)",
     accentHue: "amber",
     specs: {

@@ -70,6 +70,7 @@ export default function DealerTerminalPage() {
         onOpenMemberAccess={() => setIsMemberAccessOpen(true)}
         activeCity={selectedCity === "all" ? "delhi-ncr" : selectedCity}
         onSelectCity={(city) => setSelectedCity(city)}
+        variant="dark"
       />
 
       {/* Contrast Executive Telemetry Header (#0E0E0E) */}

@@ -2,15 +2,20 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 interface NavbarProps {
   onOpenMemberAccess: () => void;
   activeCity: string;
   onSelectCity: (cityId: string) => void;
+  variant?: "light" | "dark";
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenMemberAccess,
+  variant = "light",
+}) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -18,9 +23,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
     };
-    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   const navLinks = [
     { label: "Cars", href: "/explore" },
@@ -29,93 +46,154 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMemberAccess }) => {
     { label: "For dealers", href: "/dealer" },
   ];
 
+  const isOverDarkHero = variant === "dark" && !isScrolled;
+
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${isScrolled
-          ? "bg-surface/95 backdrop-blur-[50px] border-b border-line"
-          : "bg-canvas/90 backdrop-blur-sm border-b border-line"
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 h-[72px] transition-all duration-200 ${
+          isScrolled
+            ? "bg-surface/95 backdrop-blur-md border-b border-line"
+            : "bg-transparent border-b border-transparent"
         }`}
-    >
-      <div className="container-editorial">
-        <nav className="flex items-center justify-between h-20">
-          {/* Left: Brand Wordmark */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <span
-              className="w-8 h-8 rounded-full border border-line bg-surface flex items-center justify-center transition-colors group-hover:border-accent"
-              aria-hidden="true"
+      >
+        <div className="container-editorial h-full">
+          <nav className="flex items-center justify-between h-full">
+            {/* Left: Serif Wordmark Only */}
+            <Link
+              href="/"
+              className={`font-serif text-[26px] leading-none tracking-display transition-colors ${
+                isOverDarkHero ? "text-obsidian-text" : "text-ink-primary"
+              }`}
             >
-              <span className="w-2.5 h-2.5 rounded-full bg-accent" />
-            </span>
-            <span className="font-serif text-2xl tracking-display text-ink-primary">
               Apex Pool
-            </span>
-          </Link>
+            </Link>
 
-          {/* Center: Navigation Links */}
-          <div className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="text-[15px] font-medium text-ink-secondary hover:text-ink-primary transition-colors"
+            {/* Center: 4 Links, 15px, Secondary Color, Animated Underline */}
+            <div className="hidden md:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={`relative py-1 text-[15px] font-medium transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[1px] after:w-full after:bg-current after:scale-x-0 hover:after:scale-x-100 after:origin-left after:transition-transform after:duration-200 ${
+                    isOverDarkHero
+                      ? "text-obsidian-secondary hover:text-obsidian-text"
+                      : "text-ink-secondary hover:text-ink-primary"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            {/* Right: Sign in text link + Start saving solid primary button */}
+            <div className="hidden md:flex items-center gap-6">
+              <button
+                type="button"
+                onClick={onOpenMemberAccess}
+                className={`text-[15px] font-medium transition-colors ${
+                  isOverDarkHero
+                    ? "text-obsidian-secondary hover:text-obsidian-text"
+                    : "text-ink-secondary hover:text-ink-primary"
+                }`}
               >
-                {link.label}
-              </Link>
-            ))}
-          </div>
+                Sign in
+              </button>
 
-          {/* Right: Member Access Secondary Action */}
-          <div className="hidden sm:flex items-center gap-3">
+              <Link href="/explore" className="btn-primary">
+                Start saving
+              </Link>
+            </div>
+
+            {/* Mobile Menu Trigger */}
             <button
               type="button"
-              onClick={onOpenMemberAccess}
-              className="btn-secondary"
+              onClick={() => setMobileMenuOpen(true)}
+              className={`md:hidden w-12 h-12 rounded-full flex items-center justify-center transition-colors ${
+                isOverDarkHero
+                  ? "text-obsidian-text hover:bg-obsidian-surface"
+                  : "text-ink-primary hover:bg-surface-subtle"
+              }`}
+              aria-label="Open menu"
             >
-              Sign in
+              <Menu className="w-5 h-5" />
             </button>
-          </div>
+          </nav>
+        </div>
+      </header>
 
-          {/* Mobile Menu Trigger */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-12 h-12 rounded-full border border-line flex items-center justify-center text-ink-primary hover:bg-surface-subtle transition-colors"
-            aria-label="Toggle navigation"
+      {/* Full-Screen Mobile Menu */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="fixed inset-0 z-50 bg-canvas flex flex-col justify-between md:hidden"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </nav>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-surface border-t border-line">
-          <div className="container-editorial py-6 flex flex-col gap-2">
-            {navLinks.map((link) => (
+            {/* Top Bar */}
+            <div className="container-editorial h-[72px] flex items-center justify-between border-b border-line shrink-0">
               <Link
-                key={link.label}
-                href={link.href}
+                href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-3 text-[16px] font-medium text-ink-primary border-b border-line last:border-b-0"
+                className="font-serif text-[26px] leading-none tracking-display text-ink-primary"
               >
-                {link.label}
+                Apex Pool
               </Link>
-            ))}
-            <div className="pt-4">
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-12 h-12 rounded-full flex items-center justify-center text-ink-primary hover:bg-surface-subtle transition-colors"
+                aria-label="Close menu"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Center: Large Serif Links */}
+            <div className="container-editorial py-10 flex flex-col gap-6 flex-1 justify-center">
+              {navLinks.map((link, index) => (
+                <motion.div
+                  key={link.label}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: 0.04 * index }}
+                >
+                  <Link
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="font-serif text-[36px] leading-[1.2] tracking-display text-ink-primary hover:text-accent transition-colors block"
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="container-editorial pb-10 pt-6 border-t border-line flex flex-col gap-3 shrink-0">
+              <Link
+                href="/explore"
+                onClick={() => setMobileMenuOpen(false)}
+                className="btn-primary w-full"
+              >
+                Start saving
+              </Link>
               <button
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenMemberAccess();
                 }}
-                className="btn-primary w-full"
+                className="btn-secondary w-full"
               >
                 Sign in
               </button>
             </div>
-          </div>
-        </div>
-      )}
-    </header>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 };
